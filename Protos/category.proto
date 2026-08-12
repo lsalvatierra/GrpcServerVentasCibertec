@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+option csharp_namespace = "GrpcServerVentasCibertec.Protos";
+
+package categoria;
+
+service Categoria {
+	rpc CrearCategoria(CategoriaRequest) returns (CategoriaResponse);
+	rpc ActualizarCategoria(CategoriaRequest) returns (CategoriaResponse);
+	rpc ListarCategoria(CategoriaRequest) returns (stream CategoriaResponse);
+	rpc ObtenerCategoria(CategoriaRequest) returns (CategoriaResponse);
+}
+
+message CategoriaRequest {
+	int32 id = 1;
+	string name = 2;
+	string description = 3;
+}
+
+message CategoriaResponse {
+	int32 id = 1;
+	string name = 2;
+	string description = 3;
+}
